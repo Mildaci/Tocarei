@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161616">
+<title>Minha agenda | Tocarei</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header><a href="index.html" class="brand"><span>♫</span> Tocarei</a><button id="profile" aria-label="Perfil">♙</button></header>
+<main>
+<section class="intro"><h1>Olá, músico! 👋</h1><p>Veja como está sua agenda.</p></section>
+<section class="stats" aria-label="Resumo mensal">
+<article><span class="purple">▦</span><small>Shows no mês</small><strong id="total">0</strong></article>
+<article><span class="green">✓</span><small>Confirmados</small><strong id="confirmed">0</strong></article>
+<article><span class="yellow">◷</span><small>Pendentes</small><strong id="pending">0</strong></article>
+<article><span class="green">▣</span><small>Cachês previstos</small><strong id="revenue">R$ 0,00</strong></article>
+</section>
+<section class="agenda">
+<div class="section-title"><h2>Minha agenda</h2><button id="today">Hoje</button></div>
+<div class="tabs"><button id="calendarTab" class="active">Calendário</button><button id="listTab">Lista</button></div>
+<div class="panel" id="calendarPanel">
+<div class="month"><button id="prev" aria-label="Mês anterior">‹</button><strong id="month"></strong><button id="next" aria-label="Próximo mês">›</button></div>
+<div class="week" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+<div id="calendar" class="calendar"></div>
+<div class="legend"><span class="green">● Confirmado</span><span class="yellow">● Pendente</span><span class="red">● Cancelado</span></div>
+</div>
+<div id="listPanel" hidden><div class="month"><button id="listPrev" aria-label="Mês anterior">‹</button><strong id="listMonth"></strong><button id="listNext" aria-label="Próximo mês">›</button></div></div>
+<div class="section-title"><h3 id="selectionTitle"></h3><select id="filter" aria-label="Filtrar situação"><option value="">Todos</option><option>Confirmado</option><option>Pendente</option><option>Cancelado</option><option>Concluído</option></select></div>
+<div id="selectedEvents"></div>
+</section>
+<section><h2>Próxima apresentação</h2><div id="nextEvent"></div></section>
+<section><h2>Próximos compromissos</h2><div id="upcoming"></div></section>
+<button class="primary" id="add">+ Nova apresentação</button>
+<p class="demo">Seus eventos são salvos neste navegador.</p>
+</main>
+<nav aria-label="Navegação principal"><button class="nav-current" id="home"><span>▦</span>Agenda</button><button data-page="Contratantes"><span>♧</span>Contratantes</button><button data-page="Financeiro"><span>▣</span>Financeiro</button><button id="more"><span>☰</span>Mais</button></nav>
+<dialog id="modal"><div class="section-title"><h2 id="modalTitle"></h2><button id="close" aria-label="Fechar">×</button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
